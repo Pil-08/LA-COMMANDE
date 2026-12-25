@@ -317,8 +317,10 @@
     window.open(document.getElementById('b-send').href, '_blank', 'noopener');
   });
 
+  let startsOutside = false;
+  overlay.addEventListener('pointerdown', event => { startsOutside = event.target === overlay; });
   overlay.addEventListener('click', event => {
-    if (event.target === overlay) {
+    if (startsOutside && event.target === overlay) {
       const rect = overlay.getBoundingClientRect();
       if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) overlay.close();
     }

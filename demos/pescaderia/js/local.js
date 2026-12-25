@@ -108,9 +108,16 @@
         if (typeof aviso.showModal === 'function') { e.preventDefault(); aviso.showModal(); }
       });
     });
-    aviso.addEventListener('click', function (e) {
+    /* Tocar fuera cierra el aviso, pero solo si la pulsación empieza fuera: seleccionar un texto y soltar fuera no cuenta */
+    var empiezaFuera = false;
+    var fuera = function (e) {
       var r = aviso.getBoundingClientRect();
-      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) aviso.close();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    aviso.addEventListener('pointerdown', function (e) { empiezaFuera = fuera(e); });
+    aviso.addEventListener('click', function (e) {
+      if (empiezaFuera && fuera(e)) aviso.close();
+      empiezaFuera = false;
     });
   }
 

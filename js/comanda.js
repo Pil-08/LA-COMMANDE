@@ -23,7 +23,17 @@
     ficha.showModal();
   });
   todos('dialog.ficha').forEach(function (ficha) {
-    ficha.addEventListener('click', function (ev) { if (ev.target === ficha) ficha.close(); });   // clic fuera: cerrar
+    /* clic fuera: cerrar, pero solo si empieza y acaba fuera (seleccionar un texto y soltar fuera no cuenta) */
+    var empiezaFuera = false;
+    function fuera(ev) {
+      var r = ficha.getBoundingClientRect();
+      return ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom;
+    }
+    ficha.addEventListener('pointerdown', function (ev) { empiezaFuera = fuera(ev); });
+    ficha.addEventListener('click', function (ev) {
+      if (empiezaFuera && fuera(ev)) ficha.close();
+      empiezaFuera = false;
+    });
   });
 
   /* ---------- 3) filtro de ejemplos por sector ---------- */
