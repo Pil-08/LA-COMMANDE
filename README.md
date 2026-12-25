@@ -17,6 +17,8 @@ Plain HTML, CSS and vanilla JavaScript, with no framework. The pages are generat
 
 The fishmonger and barbershop demos open with a short looping video. Cloudflare Pages serves static files whole, even when the browser asks for a byte range, and Safari won't play a video that way, so a small Pages Function in [`functions/`](functions/) serves each demo's videos in ranges (`206 Partial Content`). Each one runs for its own folder only.
 
+[`_headers`](_headers) sets the security headers. Its Content Security Policy only lets the pages load files from the site itself, plus the Google map in the demos.
+
 ## License
 
 The code (HTML, CSS and JavaScript) is under the [MIT License](LICENSE). It does not cover:
@@ -24,4 +26,4 @@ The code (HTML, CSS and JavaScript) is under the [MIT License](LICENSE). It does
 - the La Commande name, logo and texts;
 - the photographs in the demos, from Unsplash and Pexels, used under the Unsplash License and the Pexels License;
 - the videos in the fishmonger and barbershop demos, from Pexels, used under the Pexels License and edited;
-- the fonts, each under the SIL Open Font License 1.1.
+- the fonts, each under the [SIL Open Font License 1.1](fonts/OFL.txt).
